@@ -17,7 +17,13 @@
 ;; Mac). Do NOT uncomment one of these: a second unconditional setq is exactly
 ;; how the two machines drift apart again.
 ;; (setq doom-theme 'doom-one)
+(setq doom-font (font-spec :family "JetBrains Mono" :size 18))
 (setq doom-theme 'doom-moonlight)
+
+;; Set background opacity for current and future frames (0 = invisible, 100 = opaque)
+(set-frame-parameter nil 'alpha-background 65)
+(add-to-list 'default-frame-alist '(alpha-background . 85))
+
 ;; (setq doom-theme 'wombat)
 ;; (setq doom-theme 'doom-1337)
 ;; (setq doom-theme 'doom-old-hope)
@@ -26,11 +32,11 @@
 
 (cond
  ((eq system-type 'linux-nt)
-  (setq doom-font (font-spec :family "JetBrains Mono" :size 16))
+  (setq doom-font (font-spec :family "JetBrains Mono" :size 18))
   (setq doom-theme 'doom-moonlight))
 
  ((eq system-type 'darwin)
-  (setq doom-font (font-spec :family "JetBrains Mono" :size 14))
+  (setq doom-font (font-spec :family "JetBrains Mono" :size 18))
   (setq doom-theme 'doom-shades-of-purple)))
   ;; (setq doom-theme 'doom-old-hope)))
 
