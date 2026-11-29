@@ -238,6 +238,38 @@
 (after! solaire-mode
   (add-hook 'solaire-mode-hook #'my-apply-terminal-transparency))
 
+;; Global 2-space indentation
+(setq-default indent-tabs-mode nil
+              tab-width 2
+              standard-indent 2)
+
+(setq js-indent-level 2
+      typescript-indent-level 2
+      json-ts-mode-indent-offset 2
+      tsx-ts-mode-indent-offset 2
+      typescript-ts-mode-indent-offset 2
+      css-indent-offset 2
+      web-mode-markup-indent-offset 2
+      web-mode-css-indent-offset 2
+      web-mode-code-indent-offset 2)
+
+
+;; Highlight only the current visual (screen) line when lines wrap
+(setq hl-line-range-function
+      (lambda ()
+        (cons (save-excursion (beginning-of-visual-line) (point))
+              (save-excursion (end-of-visual-line) (point)))))
+
+;; Route terminal Emacs yanks through tmux OSC 52 to macOS clipboard
+(unless (display-graphic-p)
+  (defun my/osc52-copy (text &optional _push)
+    (let* ((b64 (base64-encode-string (encode-coding-string text 'utf-8) t))
+           (osc (if (getenv "TMUX")
+                    (format "\ePtmux;\e\e]52;c;%s\a\e\\" b64)
+                  (format "\e]52;c;%s\a" b64))))
+      (send-string-to-terminal osc)))
+  (setq interprogram-cut-function #'my/osc52-copy))
+
 (add-to-list 'auto-mode-alist '("\\.ino\\'" . c++-mode))
 
 (use-package! arduino-mode

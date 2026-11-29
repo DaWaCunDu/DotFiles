@@ -60,3 +60,4 @@
 (package! visual-fill-column)
 (package! ox-hugo)
 (package! arduino-mode)
+(package! scad-mode)
