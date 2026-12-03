@@ -192,8 +192,8 @@
 ;; Automatically enable visual-fill-column when visual-line-mode is on
 (add-hook 'visual-line-mode-hook #'visual-fill-column-mode)
 (setq evil-respect-visual-line-mode t)
-
-(set-popup-rule! "^\\*doom:vterm-popup" :side 'right :size 0.45 :select t :quit nil :ttl nil)
+(after! popup
+  (set-popup-rule! "^\\*doom:vterm-popup" :side 'right :size 0.45 :select t :quit nil :ttl nil))
 (after! eww
   (setq display-buffer-alist
         '(("\\*eww\\*"
